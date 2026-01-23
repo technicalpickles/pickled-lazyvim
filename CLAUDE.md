@@ -18,18 +18,26 @@ pickled-lazyvim/
 ├── lua/
 │   ├── config/          # LazyVim configuration
 │   └── plugins/         # Custom plugin configurations
+├── scripts/
+│   └── validate.sh      # Config validation script
 └── doc/
-    └── nvim-exploration.md  # Guide for exploring this setup
+    ├── nvim-exploration.md  # Guide for exploring this setup
+    └── nvim-testing.md      # Headless testing and debugging
 ```
 
 ## Exploring This Configuration
 
-**See [doc/nvim-exploration.md](doc/nvim-exploration.md)** for comprehensive techniques on:
+**See [doc/nvim-exploration.md](doc/nvim-exploration.md)** for techniques on:
 - Identifying which plugin implements a keybinding
 - Understanding plugin configuration and structure
 - Using LazyVim and lazy.nvim commands
-- Troubleshooting and debugging configuration
 - Finding plugin source code and documentation
+
+**See [doc/nvim-testing.md](doc/nvim-testing.md)** for headless testing:
+- Running nvim without UI for validation
+- Testing plugin configuration merges
+- Debugging custom format functions
+- Inspecting plugin source code
 
 ### Quick Commands
 
@@ -48,6 +56,19 @@ pickled-lazyvim/
 - **State**: `~/.local/state/nvim/`
 
 ## Making Changes
+
+### Validating Changes
+
+After editing config files, run the validation script to catch errors before launching nvim:
+
+```bash
+./scripts/validate.sh
+```
+
+This checks:
+- Lua syntax for all files in `lua/`
+- nvim starts without errors in headless mode
+- Core plugins (snacks, which-key, lazy) load correctly
 
 ### Adding Plugins
 

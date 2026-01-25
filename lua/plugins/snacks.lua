@@ -4,19 +4,30 @@
 -- The default horizontal split layout shows too much information:
 -- - Preview pane takes half the screen (rarely needed for keymaps)
 -- - "callback" text in RHS column isn't useful (just means it's a Lua function)
--- - Source file paths are very long
+-- - Source file paths shown inline (redundant with preview)
+-- - Key binding shown before description (less scannable)
 --
 -- This config:
 -- - Uses vertical layout (list on top, preview at bottom when shown)
 -- - Hides preview by default (toggle with <a-p> when needed)
--- - Removes the "callback" noise, keeps just: icon, mode, key, description
--- - Shortens source paths for readability
+-- - Shows: description first, then key binding (more scannable)
+-- - Removes source path column (preview shows it when needed)
 
 return {
   {
     "folke/snacks.nvim",
     opts = {
       picker = {
+        -- Global picker settings
+        -- Add PageUp/PageDown for familiar navigation (all pickers)
+        win = {
+          input = {
+            keys = {
+              ["<PageDown>"] = { "list_scroll_down", mode = { "i", "n" } },
+              ["<PageUp>"] = { "list_scroll_up", mode = { "i", "n" } },
+            },
+          },
+        },
         sources = {
           keymaps = {
             -- Vertical layout: centered, list on top, preview at bottom
@@ -24,7 +35,8 @@ return {
             -- Hide preview by default - toggle with <a-p> when customizing
             hidden = { "preview" },
 
-            -- Custom format: cleaner than default, removes "callback" noise
+            -- Custom format: description first, then key binding
+            -- More scannable when searching for functionality
             format = function(item, picker)
               local k = item.item
               local ret = {}
@@ -45,22 +57,16 @@ return {
               ret[#ret + 1] = { k.mode, "SnacksPickerKeymapMode" }
               ret[#ret + 1] = { " " }
 
-              -- Key binding, normalized and padded for alignment
-              local key = Snacks.util.normkey(k.lhs)
-              ret[#ret + 1] = { key, "SnacksPickerKeymapLhs" }
-              ret[#ret + 1] = { (" "):rep(math.max(1, 20 - vim.api.nvim_strwidth(key))) }
-
-              -- Description (the useful part)
+              -- Description first (the thing you're searching for)
               local desc = k.desc or ""
               ret[#ret + 1] = { desc, "SnacksPickerKeymapDesc" }
+              ret[#ret + 1] = { (" "):rep(math.max(1, 40 - vim.api.nvim_strwidth(desc))) }
 
-              -- Source file (shortened) - helps when customizing keymaps
-              -- Only shown for Lua callbacks that have source info
-              if item.file then
-                local short_path = item.file:gsub(".*/lazy/", ""):gsub(".*/nvim/", "")
-                ret[#ret + 1] = { (" "):rep(math.max(1, 35 - vim.api.nvim_strwidth(desc))) }
-                ret[#ret + 1] = { "⋮" .. short_path, "Comment" }
-              end
+              -- Key binding (padded, dimmer since it's secondary info)
+              local key = Snacks.util.normkey(k.lhs)
+              ret[#ret + 1] = { key, "Comment" }
+
+              -- Source file removed - preview shows it when toggled with <a-p>
 
               return ret
             end,

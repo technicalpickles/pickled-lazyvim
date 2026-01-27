@@ -19,7 +19,9 @@ pickled-lazyvim/
 │   ├── config/          # LazyVim configuration
 │   └── plugins/         # Custom plugin configurations
 ├── scripts/
-│   └── validate.sh      # Config validation script
+│   ├── validate.sh        # Config validation script
+│   ├── query-keymaps      # Shell wrapper for keymap queries
+│   └── query-keymaps.lua  # Lua script for keymap inspection
 └── doc/
     ├── nvim-exploration.md  # Guide for exploring this setup
     └── nvim-testing.md      # Headless testing and debugging
@@ -69,6 +71,16 @@ This checks:
 - Lua syntax for all files in `lua/`
 - nvim starts without errors in headless mode
 - Core plugins (snacks, which-key, lazy) load correctly
+
+### Debugging Keymap Descriptions
+
+Find keymaps that need better descriptions:
+
+```bash
+./scripts/query-keymaps              # keymaps without descriptions
+./scripts/query-keymaps --vague      # short/missing descriptions
+./scripts/query-keymaps <term>       # keymaps matching term
+```
 
 ### Adding Plugins
 

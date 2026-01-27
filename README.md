@@ -50,7 +50,8 @@ pickled-lazyvim/
 │       └── which-key.lua
 ├── doc/                 # Guides and documentation
 └── scripts/
-    └── validate.sh      # Config validation
+    ├── validate.sh      # Config validation
+    └── query-keymaps    # Keymap debugging
 ```
 
 ## Key Customizations
@@ -74,7 +75,9 @@ The keymaps picker uses a vertical layout optimized for readability:
 - Description-first formatting for easier searching
 - PageUp/PageDown navigation
 
-## Validation
+## Scripts
+
+### Validation
 
 Before launching nvim after config changes:
 
@@ -83,6 +86,16 @@ Before launching nvim after config changes:
 ```
 
 This checks Lua syntax, headless startup, and core plugin loading.
+
+### Keymap Debugging
+
+Find keymaps with missing or vague descriptions:
+
+```bash
+./scripts/query-keymaps              # keymaps without descriptions
+./scripts/query-keymaps --vague      # short/missing descriptions
+./scripts/query-keymaps <term>       # keymaps matching term
+```
 
 ## Documentation
 

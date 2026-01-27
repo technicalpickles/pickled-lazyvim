@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Query keymaps from nvim config
+#
+# Usage: ./scripts/query-keymaps [filter]
+#
+# Filters:
+#   (none)   - keymaps without descriptions
+#   --vague  - short/missing descriptions
+#   <term>   - keymaps matching term in desc or lhs
+#
+# Examples:
+#   ./scripts/query-keymaps              # keymaps without descriptions
+#   ./scripts/query-keymaps blink        # keymaps matching "blink"
+#   ./scripts/query-keymaps --vague      # short/missing descriptions
+#   ./scripts/query-keymaps scope        # keymaps matching "scope"
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(dirname "$SCRIPT_DIR")"
+
+export KEYMAP_FILTER="${1:-}"
+
+timeout 10 nvim --headless \
+  +"luafile scripts/query-keymaps.lua" \
+  +"sleep 3" \
+  +"qa" 2>&1 | grep -v "^W[0-9]"

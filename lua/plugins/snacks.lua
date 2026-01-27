@@ -17,6 +17,20 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      -- Override scope textobject descriptions for clarity
+      -- "scope" = indent-based code block (function body, if block, etc.)
+      scope = {
+        keys = {
+          textobject = {
+            ii = { desc = "Select inner indent block" },
+            ai = { desc = "Select around indent block" },
+          },
+          jump = {
+            ["[i"] = { desc = "Jump to indent block start" },
+            ["]i"] = { desc = "Jump to indent block end" },
+          },
+        },
+      },
       picker = {
         -- Global picker settings
         -- Add PageUp/PageDown for familiar navigation (all pickers)

@@ -59,6 +59,11 @@ return {
   {
     "folke/which-key.nvim",
     event = "VeryLazy",
+    opts = {
+      spec = {
+        { "<leader>fy", group = "yank path" },
+      },
+    },
     config = function(_, opts)
       require("which-key").setup(opts)
 

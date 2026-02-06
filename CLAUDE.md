@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with this LazyVim configuration.
 
+## Claude Instructions
+
+@.claude/skills/nvim-config/skill.md
+
 ## Overview
 
 This is a LazyVim configuration repository using the "pickled pattern" - a personal Neovim setup based on the LazyVim starter template. It's symlinked from `~/.config/nvim` via the dotfiles repository installation.
@@ -20,8 +24,15 @@ pickled-lazyvim/
 │   └── plugins/         # Custom plugin configurations
 ├── scripts/
 │   ├── validate.sh        # Config validation script
+│   ├── nvim-query         # General headless query framework
+│   ├── nvim-query.lua     # Lua helper for query framework
 │   ├── query-keymaps      # Shell wrapper for keymap queries
-│   └── query-keymaps.lua  # Lua script for keymap inspection
+│   ├── query-keymaps.lua  # Lua script for keymap inspection
+│   ├── query-explorer     # Shell wrapper for explorer visibility
+│   └── query-explorer.lua # Lua script for explorer testing
+├── .claude/
+│   └── skills/
+│       └── nvim-config/   # Skill for working with this config
 └── doc/
     ├── nvim-exploration.md  # Guide for exploring this setup
     └── nvim-testing.md      # Headless testing and debugging

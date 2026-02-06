@@ -43,6 +43,26 @@ return {
           },
         },
         sources = {
+          explorer = {
+            -- Show dotfiles by default (.claude, .env, .gitignore, etc.)
+            hidden = true,
+            -- Gitignored files stay hidden by default (no node_modules clutter)
+            -- but whitelist useful config/debugging files that are often gitignored
+            include = {
+              ".vscode/**", -- IDE workspace settings
+              ".idea/**", -- JetBrains IDE settings
+              ".env*", -- environment config (review, not commit)
+              "*.log", -- log files for debugging
+              "log/**", -- log directories
+            },
+            -- Toggle visibility while in explorer:
+            --   H = toggle dotfiles
+            --   I = toggle all gitignored files
+          },
+          files = {
+            -- Show dotfiles in Find Files picker (<leader>ff)
+            hidden = true,
+          },
           keymaps = {
             -- Vertical layout: centered, list on top, preview at bottom
             layout = { preset = "vertical" },

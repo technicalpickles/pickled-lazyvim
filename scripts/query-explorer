@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Query explorer visibility settings
+#
+# Usage: ./scripts/query-explorer [filter]
+#
+# Filters:
+#   (none)   - show all test files and their visibility
+#   visible  - only show files that would be visible
+#   hidden   - only show files that would be hidden
+#
+# Examples:
+#   ./scripts/query-explorer           # all test files
+#   ./scripts/query-explorer visible   # only visible files
+#   ./scripts/query-explorer hidden    # only hidden files
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(dirname "$SCRIPT_DIR")"
+
+export EXPLORER_FILTER="${1:-}"
+
+timeout 10 nvim --headless \
+  +"luafile scripts/query-explorer.lua" \
+  +"sleep 3" \
+  +"qa" 2>&1 | grep -v "^W[0-9]"

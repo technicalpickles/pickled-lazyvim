@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# nvim-query - Run Lua queries in headless nvim
+#
+# Usage:
+#   ./scripts/nvim-query "lua expression"
+#   ./scripts/nvim-query -f path/to/file.lua
+#   ./scripts/nvim-query --json "expression"
+#   ./scripts/nvim-query -t 5000 "slow query"
+#
+# Options:
+#   -f, --file FILE    Run a Lua file instead of expression
+#   -j, --json         Output as JSON
+#   -t, --timeout MS   Delay before running (default: 2000)
+#   -h, --help         Show this help
+#
+# Examples:
+#   ./scripts/nvim-query "require('snacks.picker.config').get({ source = 'explorer' })"
+#   ./scripts/nvim-query "vim.api.nvim_get_keymap('n')" --json
+#   ./scripts/nvim-query -f scripts/query-explorer.lua
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(dirname "$SCRIPT_DIR")"
+
+# Defaults
+QUERY=""
+QUERY_FILE=""
+JSON_OUTPUT=""
+DELAY="2000"
+
+# Parse arguments
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -f|--file)
+      QUERY_FILE="$2"
+      shift 2
+      ;;
+    -j|--json)
+      JSON_OUTPUT="1"
+      shift
+      ;;
+    -t|--timeout)
+      DELAY="$2"
+      shift 2
+      ;;
+    -h|--help)
+      head -19 "$0" | tail -17
+      exit 0
+      ;;
+    -*)
+      echo "Unknown option: $1" >&2
+      exit 1
+      ;;
+    *)
+      QUERY="$1"
+      shift
+      ;;
+  esac
+done
+
+# Validate input
+if [[ -z "$QUERY" && -z "$QUERY_FILE" ]]; then
+  echo "Error: Provide a Lua expression or use -f to specify a file" >&2
+  echo "Run with --help for usage" >&2
+  exit 1
+fi
+
+# Export for nvim-query.lua
+export NVIM_QUERY="$QUERY"
+export NVIM_QUERY_FILE="$QUERY_FILE"
+export NVIM_QUERY_JSON="$JSON_OUTPUT"
+export NVIM_QUERY_DELAY="$DELAY"
+
+# Run query
+timeout 30 nvim --headless \
+  +"luafile scripts/nvim-query.lua" \
+  2>&1 | grep -v "^W[0-9]"

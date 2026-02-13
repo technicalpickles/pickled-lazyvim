@@ -62,6 +62,9 @@ return {
           files = {
             -- Show dotfiles in Find Files picker (<leader>ff)
             hidden = true,
+            -- Note: `ignored = true` would show gitignored files, but it's
+            -- all-or-nothing (no whitelist like explorer's `include`).
+            -- Would expose node_modules, .git, etc.
           },
           keymaps = {
             -- Vertical layout: centered, list on top, preview at bottom
